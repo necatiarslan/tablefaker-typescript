@@ -1,0 +1,68 @@
+{
+  "name": "tablefaker",
+  "version": "1.11.1",
+  "description": "Generate fake tabular data from a YAML schema. Export to CSV, JSON, SQL, Excel, Parquet or Delta Lake. TypeScript port of the Python tablefaker package, using the same YAML format.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "tablefaker": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "llm.config.example",
+    "README.md",
+    "BUILT_IN_FUNCTIONS.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "faker",
+    "fake data",
+    "tabular data",
+    "data generation",
+    "test data",
+    "synthetic data",
+    "yaml",
+    "parquet",
+    "csv",
+    "json",
+    "excel",
+    "sql",
+    "delta lake"
+  ],
+  "author": "Necati Arslan",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/necatiarslan/tablefaker-typescript"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "fflate": "^0.8.4",
+    "hyparquet-writer": "^0.18.10",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "hyparquet": "^1.35.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

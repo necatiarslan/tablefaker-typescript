@@ -2,7 +2,7 @@
  * A tiny column store that mimics the parts of pandas used by tablefaker:
  * `DataFrame(rows).convert_dtypes()`, `astype(type)` and assigning None to
  * random cells (null_percentage). The dtype of each column drives how values
- * are written to CSV/JSON/SQL/Excel/Parquet, so outputs match the Python version.
+ * are written to CSV/JSON/SQL/Excel/Parquet, so every exporter sees the same typed data.
  */
 import { PyDate, PyDateTime, PyTime, fromIsoFormat } from './python/modules/datetime.js';
 import { PyDict, PyException, PySet, floatRepr, pyStr, toJs, typeError, valueError } from './python/values.js';

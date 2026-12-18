@@ -1,4 +1,4 @@
-/** Semantic view (Snowflake-style semantic model) generation (port of tablefaker/semantic_view.py). */
+/** Semantic view (Snowflake-style semantic model) generation. */
 import { writeFileSync } from 'node:fs';
 import { Config, type ConfigSource, type TableConfig, dumpYaml } from './config.js';
 import { LLMClient } from './llmClient.js';

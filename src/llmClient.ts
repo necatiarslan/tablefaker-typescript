@@ -1,4 +1,4 @@
-/** OpenAI-compatible LLM client (port of tablefaker/llm_client.py). Uses fetch, so calls are async. */
+/** OpenAI-compatible LLM client. Uses fetch, so calls are async. */
 import { copyFileSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

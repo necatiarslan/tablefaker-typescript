@@ -1,4 +1,4 @@
-/** Core generation engine (port of tablefaker/tablefaker.py). */
+/** Core generation engine. */
 import { createHash } from 'node:crypto';
 import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -274,7 +274,7 @@ export class TableFaker {
     return result;
   }
 
-  /** Generate tables in memory (pandas DataFrames in Python). */
+  /** Generate tables in memory as typed column frames. */
   toFrames(configSource: ConfigSource, tableName: string | null = null, options: GenerateOptions = {}): Record<string, Frame> {
     const result: Record<string, Frame> = {};
     const configurator = new Config(configSource);
@@ -295,7 +295,7 @@ export class TableFaker {
     return result;
   }
 
-  /** Generate tables in memory as arrays of plain JS records (to_pandas in Python). */
+  /** Generate tables in memory as arrays of plain JS records. */
   toRecords(configSource: ConfigSource, tableName: string | null = null, options: GenerateOptions = {}): Record<string, Row[]> {
     const frames = this.toFrames(configSource, tableName, options);
     return Object.fromEntries(Object.entries(frames).map(([k, f]) => [k, frameToRecords(f)]));
@@ -488,7 +488,7 @@ export class TableFaker {
     for (const c of columns) if ('parquet_type' in c && c.parquet_type !== undefined) parquetSchema[c.column_name] = c.parquet_type;
     if (Object.keys(parquetSchema).length) frame.parquetSchema = parquetSchema;
 
-    util.log(`${tableName} pandas dataframe created`, util.FOREGROUND_COLOR.GREEN);
+    util.log(`${tableName} table generated`, util.FOREGROUND_COLOR.GREEN);
     return frame;
   }
 
@@ -562,13 +562,13 @@ export class TableFaker {
 
 
 // ---------------------------------------------------------------------------
-// module-level helpers mirroring the Python API
+// module-level helpers
 // ---------------------------------------------------------------------------
 
 export function toRecords(configSource: ConfigSource, tableName: string | null = null, options: GenerateOptions = {}): Record<string, Row[]> {
   return new TableFaker().toRecords(configSource, tableName, options);
 }
-/** Alias of toRecords kept for parity with the Python API. */
+/** Alias of toRecords. */
 export const toPandas = toRecords;
 
 export function toFrames(configSource: ConfigSource, tableName: string | null = null, options: GenerateOptions = {}): Record<string, Frame> {

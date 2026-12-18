@@ -1,4 +1,4 @@
-/** FK -> PK relationship extraction (port of tablefaker/relationships.py). */
+/** FK -> PK relationship extraction. */
 import { mkdirSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { Config, type ConfigSource, dumpYaml } from './config.js';

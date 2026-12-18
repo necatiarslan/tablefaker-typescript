@@ -46,7 +46,7 @@ tables:
         data: datetime.today()
         parquet_type: date32
       - column_name: easter_date
-        data: dateutil.easter.easter(2025).strftime('%Y-%m-%d') # python package you need to import in python_import
+        data: dateutil.easter.easter(2025).strftime('%Y-%m-%d') # module you need to import in python_import
       - column_name: discount_eligibility
         data: |
           if age < 25 or age > 60:

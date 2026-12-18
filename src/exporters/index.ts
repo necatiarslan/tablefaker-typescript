@@ -1,4 +1,4 @@
-/** Dispatch a generated frame to the writer for a file type (call_export_function in Python). */
+/** Dispatch a generated frame to the writer for a file type. */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Frame } from '../frame.js';

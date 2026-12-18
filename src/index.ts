@@ -1,6 +1,5 @@
 /**
  * tablefaker — generate fake tabular data from a YAML definition.
- * TypeScript port of the Python `tablefaker` package; same YAML format.
  */
 export {
   TableFaker,

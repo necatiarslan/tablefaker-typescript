@@ -1,4 +1,4 @@
-/** Logging and small helpers (port of tablefaker/util.py). */
+/** Logging and small helpers. */
 import { PyDateTime, strftime } from './python/modules/datetime.js';
 
 export const FOREGROUND_COLOR = {
@@ -54,7 +54,7 @@ export function isSilent(): boolean {
 
 function callerName(): string {
   const stack = new Error().stack?.split('\n').slice(1) ?? [];
-  // outermost named frame that is not `log`, like the Python implementation
+  // outermost named frame that is not `log`
   let caller = '';
   for (const line of stack) {
     const m = /at (?:async )?(?:[\w$]+\.)*([\w$]+) \(/.exec(line);
@@ -145,7 +145,7 @@ export function progressBar(
   if (iteration >= length) process.stdout.write('\n');
 }
 
-/** Print elapsed time, memory and CPU usage like the Python version. */
+/** Print elapsed time, memory and CPU usage. */
 export function printSysStats(startTime: number, startCpu: NodeJS.CpuUsage): void {
   if (silent) return;
   const elapsedMs = Date.now() - startTime;

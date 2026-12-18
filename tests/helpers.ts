@@ -28,7 +28,7 @@ export function readCsv(path: string): { header: string[]; rows: string[][] } {
 }
 
 const fake = new PyFaker();
-/** Custom function used by the Python tests (`get_level`). */
+/** Custom function used in tests (`get_level`). */
 export function get_level(): string {
   return `level ${(fake.__getattr__("random_int") as (a: number, b: number) => number)(1, 5)}`;
 }

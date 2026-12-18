@@ -1,4 +1,4 @@
-/** Config loading/validation and schema converters (port of tablefaker/config.py). */
+/** Config loading/validation and schema converters. */
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';

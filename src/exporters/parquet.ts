@@ -54,7 +54,7 @@ const SIMPLE: Record<string, ParquetSpec> = {
 
 export const SUPPORTED_PARQUET_TYPES = Object.keys(SIMPLE);
 
-/** Port of TableFaker._parse_parquet_type */
+/** Parse a `parquet_type` string (e.g. int32, timestamp[us], decimal128(10, 2)). */
 export function parseParquetType(typeStr: string): ParquetSpec {
   const t = String(typeStr).trim();
   if (t in SIMPLE) return SIMPLE[t];

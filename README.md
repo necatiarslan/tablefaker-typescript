@@ -1,10 +1,11 @@
-# Table Faker for TypeScript / Node.js
+# Table Faker
 
-**tablefaker** generates realistic synthetic table data from a YAML schema. It is a TypeScript port of the Python [tablefaker](https://github.com/necatiarslan/table-faker) package. It reads **the same YAML format** (including Python-style `data` expressions) and has the same features, so existing YAML files work unchanged.
+**tablefaker** is a Node.js / TypeScript library and CLI that generates realistic synthetic table data from a YAML schema. Describe your tables, columns and relationships in YAML, write each column's generation logic as a short Python-style expression, and export the result as JS records, CSV, JSON, SQL, Excel, Parquet or Delta Lake.
 
 ## ✨ Key Features
-- **Same YAML schema** as the Python package: tables, columns, `row_id`, primary/foreign keys, `copy_from_fk`, FK distributions, `null_percentage`, `type`, `parquet_type`, multi-line `data` blocks with `return`, `python_import` and `community_providers`.
-- **Python expressions run natively in Node.** An embedded Python-subset interpreter evaluates `data` expressions. It includes `fake` (the Python Faker API), `random` (CPython-exact Mersenne Twister, so seeded `random.*` output matches Python), `datetime`, `math`, `string`, `calendar`, `collections`, `itertools`, `functools` and `dateutil`.
+- **Simple YAML schema**: tables, columns, `row_id`, primary/foreign keys, `copy_from_fk`, foreign key distributions, `null_percentage`, `type`, `parquet_type`, multi-line `data` blocks with `return`, `python_import` and `community_providers`.
+- **Expressions run natively in Node.** A built-in Python-subset interpreter evaluates `data` expressions. Available in every expression: `fake` (Faker-style API with the familiar method names), `random` (Mersenne Twister, fully reproducible with a seed), `datetime`, `math`, `string`, `calendar`, `collections`, `itertools`, `functools` and `dateutil`.
+- **Deterministic**: set `seed` and every run produces the same data.
 - **Output formats**: JS records, CSV, JSON, SQL insert scripts, Excel (.xlsx), Parquet and Delta Lake. No native dependencies.
 - **Extras**: CLI, Avro/CSV → YAML, YAML → JSON, relationship YAML, Snowflake-style semantic views, and LLM-generated business metrics.
 
@@ -33,7 +34,7 @@ tablefaker.toDeltalake('test_table.yaml', './target_folder');
 tablefaker.toExcel('test_table.yaml', './target_folder/person.xlsx', 'person');
 
 // in-memory rows: { tableName: Array<Record<string, unknown>> }
-const tables = tablefaker.toRecords('test_table.yaml');   // alias: toPandas
+const tables = tablefaker.toRecords('test_table.yaml');
 console.log(tables.person.slice(0, 3));
 
 // a config object works anywhere a path does
@@ -42,18 +43,16 @@ tablefaker.toCsv({ tables: [{ table_name: 'person', row_count: 5, columns: [{ co
 
 Every `to*` function takes `(configSource, targetFilePath = null, tableName = null, options = {})`. The options are:
 
-| option | Python equivalent | meaning |
-| --- | --- | --- |
-| `seed` | `seed=` | overrides `config.seed` |
-| `inferAttrs` | `infer_attrs=` | overrides `config.infer_entity_attrs_by_name` (`true`/`false`/`'true'`/`'false'`) |
-| `customFunction` | `custom_function=` | a function, an array of functions, or `{ name: fn }`; each one is callable by name from `data` |
-| `fakeProvider` | `fake_provider=` | a provider class (or object), or an array of them; its methods become `fake.<method>()` |
+| option | meaning |
+| --- | --- |
+| `seed` | overrides `config.seed` |
+| `inferAttrs` | overrides `config.infer_entity_attrs_by_name` (`true`/`false`/`'true'`/`'false'`) |
+| `customFunction` | a function, an array of functions, or `{ name: fn }`; each one is callable by name from `data` |
+| `fakeProvider` | a provider class (or object), or an array of them; its methods become `fake.<method>()` |
 
-For a lower-level API, `new TableFaker().toFrames(...)` returns typed column frames (pandas-like dtypes).
+For a lower-level API, `new TableFaker().toFrames(...)` returns typed column frames (each column has a dtype such as `Int64`, `float64`, `string` or `datetime64[ns]`).
 
 ## 🧾 YAML schema reference
-The schema is identical to the Python package's.
-
 ```yaml
 version: 1
 
@@ -79,7 +78,7 @@ tables:
         data: <package>.<function_name>() | <hardcoded_value> | <column_reference> | auto | None
               # multi-line Python block using | (must return a value)
         is_primary_key: <true|false>
-        type: string | int32 | int64 | float | boolean | ...   # pandas-style dtype names
+        type: string | int32 | int64 | float | boolean | ...   # column dtype
         parquet_type: int32 | int64 | string | timestamp[us] | decimal128(10, 2)
         null_percentage: <0.0-1.0, or 0-100, or "10%">
         description: <string>
@@ -141,10 +140,10 @@ tables:
 ```
 More examples are in [`samples/`](samples) and [`tests/test_table.yaml`](tests/test_table.yaml).
 
-The rules are the same as in Python:
+Rules:
 - Parent tables must be defined before child tables.
 - Rows are evaluated in two phases. Primary keys, foreign keys and expressions that don't reference other columns run first. Expressions that reference other columns run next, in YAML order.
-- `foreign_key` distributions are `uniform` (default), `zipf` (`param` = exponent) and `weighted_parent` (`parent_attr` + `weights`). `is_unique=True` gives one-to-one keys. All of them are deterministic for a fixed seed, and they pick the same keys as the Python package.
+- `foreign_key` distributions are `uniform` (default), `zipf` (`param` = exponent) and `weighted_parent` (`parent_attr` + `weights`). `is_unique=True` gives one-to-one keys. All of them are deterministic for a fixed seed.
 - `export_file_count` overrides `export_file_row_count`. `parquet_type` is used only for Parquet (and Delta Lake) output.
 
 ## 🧩 Plugins (`python_import`)
@@ -227,15 +226,10 @@ await generateModelMetrics('test_table_semantic_view.yml', 'llm.config', 10);  /
 ```
 The LLM features use any OpenAI-compatible chat completions endpoint through `fetch`; no extra package is needed. Copy [`llm.config.example`](llm.config.example) to `llm.config`, or call `createSampleConfig()`.
 
-## ⚖️ Compatibility with the Python package
-These match the Python package: the YAML format, the generated table structure, column order, dtypes, null handling, foreign key selection, seeded `random.*` values, and the CSV/JSON/SQL formats (pandas conventions). The converters, relationship YAML and semantic view YAML are byte-identical to Python's output.
-
-Known differences:
-- **Faker values.** `fake.*` reproduces Python Faker's API, formats and argument semantics, but values come from @faker-js/faker's data. Seeded runs are deterministic, but the names, words and addresses differ from Python's.
-- **Integral floats in mixed columns.** JavaScript has no separate `6.0`, so a float such as `6.0` in an untyped column of mixed values prints as `6`. Typed float columns still print `6.0`.
-- **Null positions** are deterministic for a fixed seed, but they don't match numpy's choice.
-- **Python subset.** The interpreter covers the expression and statement syntax used in tablefaker YAML and plugins (functions, lambdas, comprehensions, classes, decorators, try/except, f-strings, imports of the modules above). It cannot import arbitrary third-party Python packages (pandas, numpy, ...). Use a JS module or npm package for those.
-- **Return value keys.** When `tableName` is `null`, the result is keyed by the actual table name (Python keys it by `None`).
+## 📝 Notes
+- **Faker values.** `fake.*` uses the Faker method names and arguments (see [Built In Functions](BUILT_IN_FUNCTIONS.md)). The data behind it comes from @faker-js/faker, and the locale is set with `config.locale`.
+- **Integral floats in mixed columns.** JavaScript has no separate `6.0`, so a float such as `6.0` in an untyped column of mixed values prints as `6`. Typed float columns print `6.0`.
+- **Python subset.** The interpreter covers the expression and statement syntax used in YAML `data` blocks and `.py` plugins: functions, lambdas, comprehensions, classes, decorators, try/except, f-strings, and imports of the modules listed under Plugins. It can't import third-party Python packages such as pandas or numpy. Use a JS module or npm package for that kind of logic.
 - **Async.** The LLM-backed functions (`generateSemanticView`, `generateModelMetrics`, `LLMClient.generate*`) return Promises.
 
 ## 🧪 Development

@@ -1,6 +1,5 @@
 /**
- * Loading of custom modules referenced by `config.python_import`
- * (port of tablefaker/plugin_loader.py).
+ * Loading of custom modules referenced by `config.python_import`.
  *
  * A spec can be:
  *   - a built-in module name (dateutil, math, calendar, faker_education ...)

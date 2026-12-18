@@ -1,4 +1,4 @@
-These are the `fake.` and `random.` functions available in `data` expressions. They follow the Python Faker (`en_US`) and Python `random` APIs. In this TypeScript port they are reimplemented on @faker-js/faker and a CPython-compatible Mersenne Twister, and every one of them is covered.
+These are the `fake.` and `random.` functions available in `data` expressions. The `fake.` functions are backed by @faker-js/faker (shown here for the `en_US` locale), and `random.` is a seeded Mersenne Twister.
 Total `fake.` callables: **292**
 Total `random.` callables: **27**
 

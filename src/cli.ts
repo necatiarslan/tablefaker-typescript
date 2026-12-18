@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Command line interface (port of tablefaker/cli.py). */
+/** Command line interface. */
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { generateRelationships } from './relationships.js';
@@ -8,7 +8,7 @@ import { generateSemanticView } from './semanticView.js';
 import { toTarget } from './tablefaker.js';
 
 export function getDescription(): string {
-  return 'more detail: https://github.com/necatiarslan/table-faker/blob/main/README.md ';
+  return 'more detail: https://github.com/necatiarslan/tablefaker-typescript/blob/main/README.md ';
 }
 
 interface OptionSpec {

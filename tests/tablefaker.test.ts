@@ -50,7 +50,7 @@ describe('exports', () => {
     expect(existsSync(join(out.person, '_delta_log', '00000000000000000000.json'))).toBe(true);
   });
 
-  it('to_pandas / toRecords', () => {
+  it('toRecords / toPandas alias', () => {
     const dfs = tablefaker.toPandas('tests/test_table.yaml', null, opts);
     expect(dfs.person.length).toBeGreaterThan(0);
     expect(dfs.employee.length).toBeGreaterThan(0);

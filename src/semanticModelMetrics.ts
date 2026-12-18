@@ -1,4 +1,4 @@
-/** LLM-generated model-level business metrics (port of tablefaker/semantic_model_metrics.py). */
+/** LLM-generated model-level business metrics. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dumpYaml, loadYaml } from './config.js';
 import { LLMClient } from './llmClient.js';

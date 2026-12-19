@@ -7,7 +7,7 @@
 - **Expressions run natively in Node.** A built-in Python-subset interpreter evaluates `data` expressions. Available in every expression: `fake` (Faker-style API with the familiar method names), `random` (Mersenne Twister, fully reproducible with a seed), `datetime`, `math`, `string`, `calendar`, `collections`, `itertools`, `functools` and `dateutil`.
 - **Deterministic**: set `seed` and every run produces the same data.
 - **Output formats**: JS records, CSV, JSON, SQL insert scripts, Excel (.xlsx), Parquet and Delta Lake. No native dependencies.
-- **Extras**: CLI, Avro/CSV → YAML, YAML → JSON, relationship YAML, Snowflake-style semantic views, and LLM-generated business metrics.
+- **Extras**: an [AI agent skill](#-ai-agent-skill) for writing YAML, CLI, Avro/CSV → YAML, YAML → JSON, relationship YAML, Snowflake-style semantic views, and LLM-generated business metrics.
 
 ## 📦 Installation
 ```bash
@@ -226,10 +226,21 @@ await generateModelMetrics('test_table_semantic_view.yml', 'llm.config', 10);  /
 ```
 The LLM features use any OpenAI-compatible chat completions endpoint through `fetch`; no extra package is needed. Copy [`llm.config.example`](llm.config.example) to `llm.config`, or call `createSampleConfig()`.
 
+## 🤖 AI agent skill
+The repo includes an agent skill, [`skills/tablefaker/SKILL.md`](skills/tablefaker/SKILL.md), that teaches Claude (and other agents that support the `SKILL.md` format) to write valid tablefaker YAML. It covers config keys, columns, foreign keys and distributions, `data: auto` inference, exports, and common mistakes to avoid.
+
+To use it with Claude Code, copy the folder into your project's `.claude/skills/` folder, or into `~/.claude/skills/` to use it in every project:
+```bash
+mkdir -p .claude/skills && cp -r skills/tablefaker .claude/skills/
+```
+Then ask for data in plain words, for example: *"Create a tablefaker YAML with customers, orders and order items, seeded, with Zipf-distributed orders per customer."*
+
+The skill isn't included in the npm package. Get it from this repo.
+
 ## 📝 Notes
 - **Faker values.** `fake.*` uses the Faker method names and arguments (see [Built In Functions](BUILT_IN_FUNCTIONS.md)). The data behind it comes from @faker-js/faker, and the locale is set with `config.locale`.
 - **Integral floats in mixed columns.** JavaScript has no separate `6.0`, so a float such as `6.0` in an untyped column of mixed values prints as `6`. Typed float columns print `6.0`.
-- **Python subset.** The interpreter covers the expression and statement syntax used in YAML `data` blocks and `.py` plugins: functions, lambdas, comprehensions, classes, decorators, try/except, f-strings, and imports of the modules listed under Plugins. It can't import third-party Python packages such as pandas or numpy. Use a JS module or npm package for that kind of logic.
+- **Python subset.** The interpreter covers the expression and statement syntax used in YAML `data` blocks and `.py` plugins: functions, lambdas, comprehensions, function decorators, try/except, f-strings, and imports of the modules listed under Plugins. `class` definitions aren't supported. It can't import third-party Python packages such as pandas or numpy. Use a JS module or npm package for that kind of logic.
 - **Async.** The LLM-backed functions (`generateSemanticView`, `generateModelMetrics`, `LLMClient.generate*`) return Promises.
 
 ## 🧪 Development

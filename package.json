@@ -1,6 +1,6 @@
 {
   "name": "tablefaker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generate fake tabular data from a YAML schema. Export to CSV, JSON, SQL, Excel, Parquet or Delta Lake.",
   "type": "module",
   "main": "./dist/index.js",
